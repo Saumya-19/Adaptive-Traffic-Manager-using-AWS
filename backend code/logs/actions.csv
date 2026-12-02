@@ -1,0 +1,18 @@
+time,action,outcome,detail
+2026-11-15 17:27:24,SCALE_TO n=4,DRY RUN,would change servers 2 -> 4
+2026-11-15 17:30:35,SCALE_TO n=4,DRY RUN,would change servers 2 -> 4
+2026-11-15 17:40:30,SCALE_TO n=4,DONE,servers 2 -> 4
+2026-11-15 17:45:46,SCALE_TO n=3,DONE,servers 4 -> 3
+2026-11-15 17:52:52,SCALE_TO n=2,DONE,servers 3 -> 2
+2026-11-16 15:17:50,SCALE_TO n=4,DONE,servers 2 -> 4
+2026-11-16 15:25:15,SCALE_TO n=3,DONE,servers 4 -> 3
+2026-11-16 15:30:29,SCALE_TO n=2,DONE,servers 3 -> 2
+2026-11-17 17:04:10,SCALE_TO n=4,DONE,servers 2 -> 4
+2026-11-17 17:11:00,SCALE_TO n=3,DONE,servers 4 -> 3
+2026-11-25 20:14:46,SCALE_TO n=4,DONE,servers 2 -> 4
+2026-11-25 20:18:07,SET_WEIGHT id=i-0719e332b85167891 weight=0.3,NOT ENABLED,recommendation only (not in ALLOWED_ACTIONS)
+2026-11-25 20:20:22,SCALE_TO n=3,DONE,servers 4 -> 3
+2026-11-25 20:24:47,SET_WEIGHT id=i-0719e332b85167891 weight=1.0,NOT ENABLED,recommendation only (not in ALLOWED_ACTIONS)
+2026-11-25 20:25:55,SCALE_TO n=2,DONE,servers 3 -> 2
+2026-11-29 10:57:37,SCALE_TO n=4,DONE,servers 2 -> 4
+2026-11-29 11:11:12,SCALE_TO n=3,DONE,servers 4 -> 3

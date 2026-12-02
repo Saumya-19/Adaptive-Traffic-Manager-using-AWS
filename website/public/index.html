@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova | Shopping Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="announcement">
+        FREE SHIPPING ON ORDERS ABOVE ₹1999
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">nova<span>.</span></h2>
+
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#about">About</a>
+            </div>
+
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">NEW COLLECTION 2026</p>
+
+            <h1>Shop Smart.<br>Live Better.</h1>
+
+            <p>
+                Discover premium everyday essentials
+                designed to make your life better.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Explore Collection →
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
+                alt="Featured sneaker">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+            <p>OUR COLLECTION</p>
+            <h2>Explore Products</h2>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter active" onclick="filterProducts('All', this)">All</button>
+            <button class="filter" onclick="filterProducts('Fashion', this)">Fashion</button>
+            <button class="filter" onclick="filterProducts('Electronics', this)">Electronics</button>
+            <button class="filter" onclick="filterProducts('Home', this)">Home</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- Products generated using JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>Shopping Made Simple.</h2>
+        <p>
+            At Nova, we believe shopping should be simple,
+            enjoyable and accessible to everyone.
+        </p>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-footer">
+            <h3>Total: ₹<span id="cart-total">0</span></h3>
+            <button class="checkout-btn" onclick="checkout()">
+                Checkout
+            </button>
+           
+        </div>
+    </div>
+
+    <footer>
+        <h2>nova<span>.</span></h2>
+        <p>© 2026 Nova Shopping Store. Demo website.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

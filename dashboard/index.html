@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptive Traffic Manager – Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>Monitoring Dashboard</h1>
+
+  </div>
+  <div class="badges">
+    <span id="modeBadge" class="badge badge-grey">mode: –</span>
+    <span id="actionBadge" class="badge badge-grey">actions: –</span>
+    <span id="connBadge" class="badge badge-grey">connecting…</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Current status -->
+  <section id="statusBanner" class="banner normal" aria-live="polite">
+    <div>
+      <div class="label">System status</div>
+      <div id="statusText" class="status-text">–</div>
+      <div id="statusSub" class="status-sub">Waiting for the first reading…</div>
+    </div>
+    <div class="pressure-block">
+      <div class="label">Pressure score</div>
+      <div id="pressureValue" class="pressure-value">–</div>
+      
+    </div>
+  </section>
+
+  <!-- Metric cards -->
+  <section class="cards" aria-label="Current metrics">
+    <div class="card metric" id="cardRps">
+      <div class="label">Requests per second</div>
+      <div class="value" id="valRps">–</div>
+      <div class="caption">incoming traffic</div>
+    </div>
+    <div class="card metric" id="cardCpu">
+      <div class="label">CPU utilisation</div>
+      <div class="value" id="valCpu">–</div>
+      <div class="caption">average across servers</div>
+    </div>
+    <div class="card metric" id="cardLat">
+      <div class="label">Response time</div>
+      <div class="value" id="valLat">–</div>
+      <div class="caption">average per request</div>
+    </div>
+    <div class="card metric" id="cardErr">
+      <div class="label">Error rate</div>
+      <div class="value" id="valErr">–</div>
+      <div class="caption">of requests failing</div>
+    </div>
+    <div class="card metric" id="cardSrv">
+      <div class="label">Healthy servers</div>
+      <div class="value" id="valSrv">–</div>
+      <div class="caption" id="capSrv">&nbsp;</div>
+    </div>
+  </section>
+
+  <!-- Current decision -->
+  <section class="card decision">
+    <h2>Current decision</h2>
+    <div class="decision-grid">
+      <div>
+        <div class="label">Diagnosis</div>
+        <div id="decDiagnosis" class="decision-value">–</div>
+      </div>
+      <div>
+        <div class="label">Selected action</div>
+        <div id="decAction" class="decision-value">–</div>
+      </div>
+      <div class="wide">
+        <div class="label">Reason</div>
+        <div id="decReason" class="decision-reason">–</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section class="charts">
+    <div class="card">
+      <h2>Pressure over time</h2>
+      <div class="chart-box"><canvas id="pressureChart"></canvas></div>
+      <p class="chart-note" id="pressureNote">Shaded bands show the four statuses: NORMAL below 0.40, ELEVATED to 0.65, HIGH to 0.85, CRITICAL above.</p>
+    </div>
+    <div class="card">
+      <h2>Servers over time</h2>
+      <div class="chart-box"><canvas id="serversChart"></canvas></div>
+      <p class="chart-note" id="serversNote">Solid line: healthy servers. Dashed line: including servers that are still launching.</p>
+    </div>
+  </section>
+
+  <!-- Action log -->
+  <section class="card">
+    <h2>Action log</h2>
+    <p class="chart-note">Every time the manager chose an action, newest first. Quiet minutes with no action are not listed.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Status</th><th>Action</th><th>Diagnosis</th><th>Reason</th></tr>
+        </thead>
+        <tbody id="logBody">
+          <tr><td colspan="5" class="empty">No actions yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span id="updated">Not updated yet</span> · the dashboard only displays information; the Traffic Manager makes every decision.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

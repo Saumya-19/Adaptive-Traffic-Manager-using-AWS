@@ -1,0 +1,644 @@
+
+/* =========================================
+   TRAFFIC MANAGEMENT DASHBOARD
+   Modern Cloud Monitoring UI
+========================================= */
+
+:root {
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --ink: #17233b;
+  --muted: #718096;
+  --line: #e8edf5;
+
+  --navy: #111d35;
+  --navy-light: #1b2b4a;
+  --blue: #3978f6;
+  --blue-bg: #edf4ff;
+
+  --normal: #15966a;
+  --normal-bg: #e9f8f1;
+
+  --elevated: #c58a18;
+  --elevated-bg: #fff7df;
+
+  --high: #e47728;
+  --high-bg: #fff0e5;
+
+  --critical: #dc4242;
+  --critical-bg: #fff0f0;
+
+  --grey: #64748b;
+  --grey-bg: #edf1f6;
+
+  --shadow: 0 3px 15px rgba(28, 48, 80, 0.045);
+  --shadow-hover: 0 9px 25px rgba(28, 48, 80, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+/* =========================================
+   TOP NAVIGATION BAR
+========================================= */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 19px 30px;
+  background: linear-gradient(115deg, #133362, #397C83);
+  color: #ffffff;
+
+  box-shadow: 0 4px 15px rgba(49, 95, 112, 0.18);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #d2e2e8;
+  font-size: 0.84rem;
+  letter-spacing: 0.2px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 7px;
+
+  font-size: 0.76rem;
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.badge-grey {
+  background: #edf1f6;
+  color: #475569;
+}
+
+.badge-green {
+  background: var(--normal-bg);
+  color: var(--normal);
+}
+
+.badge-amber {
+  background: var(--elevated-bg);
+  color: var(--elevated);
+}
+
+.badge-red {
+  background: var(--critical-bg);
+  color: var(--critical);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+main {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 30px 15px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+main > *,
+.charts > *,
+.cards > * {
+  min-width: 0;
+}
+
+/* =========================================
+   GENERAL CARDS
+========================================= */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  padding: 21px 23px;
+
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+  margin: 0 0 17px;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 720;
+  letter-spacing: -0.2px;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   TRAFFIC STATUS BANNER
+========================================= */
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  padding: 25px 29px;
+
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 6px solid #cbd5e1;
+  border-radius: 13px;
+
+  box-shadow: var(--shadow);
+}
+
+.status-text {
+  margin-top: 5px;
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.status-sub {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pressure-block {
+  text-align: right;
+}
+
+.pressure-value {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scale-hint {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Status-specific styling */
+
+.banner.normal {
+  border-color: var(--normal);
+  background: linear-gradient(105deg, #effbf5, #ffffff);
+}
+
+.banner.elevated {
+  border-color: var(--elevated);
+  background: linear-gradient(105deg, #fff9e9, #ffffff);
+}
+
+.banner.high {
+  border-color: var(--high);
+  background: linear-gradient(105deg, #fff3e9, #ffffff);
+}
+
+.banner.critical {
+  border-color: var(--critical);
+  background: linear-gradient(105deg, #fff0f0, #ffffff);
+}
+
+.banner.normal .status-text,
+.banner.normal .pressure-value {
+  color: var(--normal);
+}
+
+.banner.elevated .status-text,
+.banner.elevated .pressure-value {
+  color: var(--elevated);
+}
+
+.banner.high .status-text,
+.banner.high .pressure-value {
+  color: var(--high);
+}
+
+.banner.critical .status-text,
+.banner.critical .pressure-value {
+  color: var(--critical);
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.cards {
+  display: grid;
+  gap: 17px;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(190px, 100%), 1fr)
+  );
+}
+
+.metric {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 12px;
+
+  padding: 20px 21px;
+  background: #ffffff;
+
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.metric .value {
+  margin: 9px 0 2px;
+
+  color: var(--ink);
+  font-size: 2.05rem;
+  font-weight: 780;
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.metric .caption {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.metric.warn {
+  border-top-color: var(--elevated);
+}
+
+.metric.bad {
+  border-top-color: var(--critical);
+}
+
+.metric.warn .value {
+  color: var(--elevated);
+}
+
+.metric.bad .value {
+  color: var(--critical);
+}
+
+/* =========================================
+   DECISION / DIAGNOSIS SECTION
+========================================= */
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px 28px;
+}
+
+.decision-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.decision-value {
+  margin-top: 5px;
+  color: var(--ink);
+
+  font-size: 1.03rem;
+  font-weight: 700;
+
+  word-break: break-word;
+}
+
+.decision-reason {
+  margin-top: 6px;
+  color: #52627b;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(420px, 100%), 1fr)
+  );
+  gap: 20px;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+  height: 285px;
+}
+
+.chart-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* =========================================
+   ACTION HISTORY TABLE
+========================================= */
+
+.table-wrap {
+  max-height: 400px;
+  overflow: auto;
+
+  margin-top: 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  background: #f5f8fd;
+  color: #64748b;
+
+  font-size: 0.71rem;
+  font-weight: 750;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+td {
+  color: #43516a;
+}
+
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+  background: #f7faff;
+}
+
+td.time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+td.action {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+td.empty {
+  padding: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================
+   STATUS PILLS
+========================================= */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+  border-radius: 6px;
+
+  font-size: 0.73rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pill.normal {
+  background: var(--normal-bg);
+  color: var(--normal);
+}
+
+.pill.elevated {
+  background: var(--elevated-bg);
+  color: var(--elevated);
+}
+
+.pill.high {
+  background: var(--high-bg);
+  color: var(--high);
+}
+
+.pill.critical {
+  background: var(--critical-bg);
+  color: var(--critical);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  margin-top: 12px;
+  padding: 19px 20px 27px;
+
+  color: #8491a5;
+  font-size: 0.79rem;
+  text-align: center;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 1500px) {
+  main {
+    max-width: 1500px;
+  }
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 22px 18px;
+  }
+
+  .topbar {
+    padding: 17px 20px;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 15px 12px;
+    gap: 15px;
+  }
+
+  .topbar {
+    padding: 16px;
+  }
+
+  .topbar h1 {
+    font-size: 1.2rem;
+  }
+
+  .banner {
+    padding: 20px;
+  }
+
+  .status-text,
+  .pressure-value {
+    font-size: 2rem;
+  }
+
+  .pressure-block {
+    text-align: left;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .metric {
+    padding: 15px;
+  }
+
+  .metric .value {
+    font-size: 1.65rem;
+  }
+
+  .decision-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .decision-grid .wide {
+    grid-column: auto;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .chart-box {
+    height: 240px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
